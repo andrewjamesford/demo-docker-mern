@@ -1,8 +1,8 @@
 FROM node:18-alpine
 WORKDIR /app
 ENV CHOKIDAR_USEPOLLING=true
-COPY package*.json ./
-RUN ["npm", "install", "--force"]
-COPY . .
+COPY package*.json /app/
+RUN ["npm", "install", "--legacy-peer-deps"]
+COPY . /app
 EXPOSE 3000
 ENTRYPOINT ["npm", "start"]
