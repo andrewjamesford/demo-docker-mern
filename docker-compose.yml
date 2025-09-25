@@ -1,0 +1,39 @@
+services:
+  client:
+    build:
+      context: ./client
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    volumes:
+      - ./client:/app
+    networks:
+      - app-network
+  server:
+    build:
+      context: ./server
+    ports:
+      - "5001:5001"
+    networks:
+      - app-network
+    depends_on:
+      - db
+    volumes:
+      - ./server:/app
+    environment:
+      - MONGO_URI=mongodb://db:27017/mongo
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - db-volume:/data/db
+
+volumes:
+  db-volume:
+
+
+networks:
+  app-network:
+    driver: bridge
